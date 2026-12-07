@@ -1,0 +1,114 @@
+Building configuration...
+
+Current configuration : 1694 bytes
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname HQ-RTR
+!
+!
+!
+enable secret 5 $1$mERr$hDHsFd2SKL/N6SvKv4T0h1
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username Admin secret 5 $1$mERr$hDHsFd2SKL/N6SvKv4T0h1
+username chamelin secret 5 $1$mERr$hDHsFd2SKL/N6SvKv4T0h1
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name CET1017.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ description Link to ISP
+ ip address 209.165.10.1 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ description Link to HQ-CORE
+ ip address 192.168.99.30 255.255.255.252
+ ip ospf 1 area 0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ description Link to B1-CORE
+ ip address 192.168.99.34 255.255.255.252
+ ip ospf 1 area 0
+ ip nat inside
+ duplex auto
+ speed auto
+!
+router ospf 1
+ router-id 9.9.9.9
+ log-adjacency-changes
+ default-information originate
+!
+ip nat inside source list PAT-ACL interface GigabitEthernet0/0/0 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0 
+!
+ip flow-export version 9
+!
+!
+ip access-list standard PAT-ACL
+ remark ACL for connecting the ISP with PAT
+ permit 192.168.0.0 0.0.255.255
+ip access-list standard IT-SSH
+ remark Allow IT VLANs to SSH
+ permit 192.168.0.128 0.0.0.63
+ permit 192.168.1.128 0.0.0.63
+ permit 192.168.2.128 0.0.0.63
+!
+banner motd ^CUnauthorized Access is Prohibited.^C
+!
+!
+!
+!
+line con 0
+ password 7 0836494A071C16131312
+ login
+!
+line aux 0
+!
+line vty 0 4
+ access-class IT-SSH in
+ login local
+ transport input ssh
+line vty 5 15
+ access-class IT-SSH in
+ login local
+ transport input ssh
+!
+!
+!
+end

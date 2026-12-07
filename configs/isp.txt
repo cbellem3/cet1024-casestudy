@@ -1,0 +1,87 @@
+ISP#show run
+Building configuration...
+
+Current configuration : 904 bytes
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname ISP
+!
+!
+!
+enable secret 5 $1$mERr$hDHsFd2SKL/N6SvKv4T0h1
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username Admin secret 5 $1$mERr$hDHsFd2SKL/N6SvKv4T0h1
+username chamelin secret 5 $1$mERr$hDHsFd2SKL/N6SvKv4T0h1
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name CET1017.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ ip address 209.165.10.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^CUnauthorized Access is Prohibited.^C
+!
+!
+!
+!
+line con 0
+ password 7 0836494A071C16131312
+ login
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 14
+ login local
+ transport input ssh
+!
+!
+!
+end
