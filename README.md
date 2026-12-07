@@ -3,6 +3,8 @@ For this Case Study our group has been assigned to configure a securre, reliable
 and scalable enterprise network that allows employees from all three different sites
 to communicate with one another. 
 
+Document - [Fall 2026 Case Study](https://mycambrian-my.sharepoint.com/:w:/r/personal/a00325614_mycambrian_ca/Documents/Case%20Study-CET1024/Fall%202026%20Case%20Study.docx?d=wad0f82f1a9cb45aa902f585af82a6957&csf=1&web=1&e=9sKxOy) 
+
 ## 1) Summary of Requirements Configured
 - HQ & B1 - Use a traditional three-tier network architecture
 - B2 - Use a simplified two-tier achitecture
